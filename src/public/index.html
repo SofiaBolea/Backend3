@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huellitas & Amor | Portal de Adopción de Mascotas</title>
+  <meta name="description" content="Plataforma de adopción responsable de mascotas. Encuentra tu compañero perfecto y dale un hogar a perros, gatos y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Huellitas<span class="highlight">&Amor</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#catalogo" class="nav-link active">Mascotas</a>
+        <a href="#adopciones" class="nav-link" id="navAdoptionsBtn">Adopciones</a>
+        <a href="/api" target="_blank" class="nav-link badge-link">API Docs 📖</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="openMockModalBtn">✨ Generar Mocks</button>
+        <button class="btn btn-primary" id="openAddPetModalBtn">+ Publicar Mascota</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🐶 Portal Oficial de Adopción Responsable</span>
+      <h1 class="hero-title">Dale un hogar a tu <span class="gradient-text">nuevo mejor amigo</span></h1>
+      <p class="hero-subtitle">Cientos de animales están esperando por una segunda oportunidad. Explora nuestro catálogo de mascotas rescatadas y realiza tu solicitud de adopción hoy mismo.</p>
+      
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalPetsCount">0</span>
+          <span class="stat-label">Mascotas Registradas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="availablePetsCount">0</span>
+          <span class="stat-label">Disponibles</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="adoptedPetsCount">0</span>
+          <span class="stat-label">Adopciones Exitosas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main class="main-container" id="catalogo">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Nuestras Mascotas</h2>
+        <p class="section-desc">Filtra por especie o busca tu mascota ideal</p>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Buscar por nombre o raza...">
+        </div>
+        <div class="species-filters">
+          <button class="filter-chip active" data-species="all">Todas</button>
+          <button class="filter-chip" data-species="Perro">🐕 Perros</button>
+          <button class="filter-chip" data-species="Gato">🐈 Gatos</button>
+          <button class="filter-chip" data-species="Otros">🐇 Otros</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pet Grid -->
+    <div class="pets-grid" id="petsGrid">
+      <div class="loading-spinner">Cargando mascotas entrañables...</div>
+    </div>
+  </main>
+
+  <!-- Modal: Adopt Pet -->
+  <div class="modal" id="adoptModal">
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="closeAdoptModal">&times;</button>
+      <h3 class="modal-title">Adoptar a <span id="adoptPetName" class="gradient-text">Mascota</span></h3>
+      <p class="modal-desc">Por favor ingresa los datos del usuario adoptante para formalizar el proceso de adopción.</p>
+
+      <form id="adoptForm">
+        <input type="hidden" id="adoptPetId">
+        <div class="form-group">
+          <label for="adoptUserSelect">Seleccionar Usuario Registrado:</label>
+          <select id="adoptUserSelect" required>
+            <option value="">Cargando usuarios...</option>
+          </select>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAdoptBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Adopción ❤️</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Pet -->
+  <div class="modal" id="addPetModal">
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="closeAddPetModal">&times;</button>
+      <h3 class="modal-title">Registrar Nueva Mascota</h3>
+      <p class="modal-desc">Ingresa la información básica del animal rescatado.</p>
+
+      <form id="addPetForm">
+        <div class="form-group">
+          <label for="petName">Nombre:</label>
+          <input type="text" id="petName" placeholder="Ej: Firulais" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="petSpecie">Especie:</label>
+            <select id="petSpecie" required>
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Conejo">Conejo</option>
+              <option value="Hámster">Hámster</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petAge">Edad (años):</label>
+            <input type="number" id="petAge" min="0" max="25" value="1" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="petBreed">Raza:</label>
+          <input type="text" id="petBreed" placeholder="Ej: Golden Retriever / Mestizo">
+        </div>
+        <div class="form-group">
+          <label for="petImage">URL de la Foto:</label>
+          <input type="url" id="petImage" placeholder="https://images.unsplash.com/...">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAddPetBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Mascota 🐾</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Generate Mocks -->
+  <div class="modal" id="mockModal">
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="closeMockModal">&times;</button>
+      <h3 class="modal-title">Generar Datos de Prueba (Mocks)</h3>
+      <p class="modal-desc">Poblar rápidamente la base de datos con usuarios y mascotas de prueba.</p>
+
+      <form id="mockForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mockUsersCount">Cantidad Usuarios:</label>
+            <input type="number" id="mockUsersCount" value="5" min="1" max="50">
+          </div>
+          <div class="form-group">
+            <label for="mockPetsCount">Cantidad Mascotas:</label>
+            <input type="number" id="mockPetsCount" value="8" min="1" max="50">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelMockBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="submitMockBtn">Generar e Insertar ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p>🐾 <strong>Huellitas & Amor API</strong> - Plataforma de Adopción de Mascotas (Backend III)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
