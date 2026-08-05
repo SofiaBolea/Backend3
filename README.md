@@ -172,7 +172,7 @@ Si prefieres ejecutar el servidor de la API aislado en un contenedor:
 
 ### 1. Construir la imagen de Docker
 ```bash
-docker build -t backend:1.0.0 .
+docker build -t sbolea/entregab3:v2 .
 ```
 
 ### 2. Iniciar el contenedor

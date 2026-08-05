@@ -1,16 +1,20 @@
-# Etapa 1: Dependencias e Instalación
+# Etapa 1: Construcción (Builder)
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+# Instalamos todas las dependencias (incluyendo las de desarrollo para tests)
+RUN npm ci
+COPY . .
+
+# Etapa 2: Producción (Final)
 FROM node:22-alpine
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci 
 
-# Copia de artefactos e instalación limpia desde la etapa previa
-COPY . .
+RUN npm ci --omit=dev
 
-# Exposición del puerto de la aplicación
+COPY --from=builder /app/src ./src
+
 EXPOSE 8080
-
 ENV NODE_ENV=production
-
-# Comando de inicio del contenedor
 CMD ["npm", "run", "start"]
