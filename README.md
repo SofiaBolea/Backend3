@@ -1,6 +1,6 @@
-# 🐾 Pet Adoptions API & Portal Web - Adopción de Mascotas
+# 🐾 Pet Adoptions API - Adopción de Mascotas
 
-¡Bienvenido a la **Plataforma de Adopción de Mascotas**! Este proyecto implementa una solución completa desarrollada en **Node.js, Express y MongoDB**, que incluye una API REST profesional, documentación OpenAPI/Swagger, generador de datos mock, suite de pruebas automatizadas con Jest/Supertest y una **interfaz web (UI) moderna e interactiva**.
+¡Bienvenido a la **Plataforma de Adopción de Mascotas**! Este proyecto implementa una solución de backend desarrollada en **Node.js, Express y MongoDB**, que incluye una API REST profesional, documentación OpenAPI/Swagger, generador de datos mock y una suite de pruebas automatizadas con Jest/Supertest.
 
 ---
 
@@ -11,7 +11,6 @@
 - **✨ Generador de Mocks (`/api/mocks`)**: Endpoint para simular y poblar masivamente usuarios y mascotas de prueba.
 - **🔐 Autenticación JWT (`/api/auth`)**: Registro, inicio de sesión y gestión de roles (`user` / `admin`).
 - **📖 Documentación Swagger (`/api`)**: Especificación OpenAPI 3.0 interactiva para explorar la API.
-- **🎨 Interfaz Web (Portal de Adopción)**: Dashboard interactivo responsivo construido con HTML5/CSS3 moderno (Glassmorphism, animaciones y notificaciones).
 - **🧪 Suite de Testing**: Pruebas unitarias e integrales con **Jest** y **Supertest**.
 
 ---
@@ -37,9 +36,8 @@ NODE_ENV=development
 npm run dev
 ```
 
-El servidor estará corriendo en **`http://localhost:8080`**.
+El servidor estará corriendo en **`http://localhost:8080`** (o el puerto configurado en el archivo `.env`).
 
-- **Portal Web de Adopción**: `http://localhost:8080/`
 - **Documentación Swagger**: `http://localhost:8080/api`
 
 ---
